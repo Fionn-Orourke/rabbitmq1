@@ -26,3 +26,21 @@
 
 Added a delivery_method field to orders. The worker displays whether an order is for delivery or collection.
 
+
+## Lab 8 - Fanout and Topic Routing
+
+### Questions
+
+1. Two consumers sharing one queue compete for messages, so each message is normally processed by one consumer. Two queues bound to a fanout exchange each receive their own copy.
+
+2. When Analytics was stopped, its Ready count increased because messages remained in its queue. Notification continued processing its own copies.
+
+3. The pattern order.* matches exactly one word after order, such as order.created. The pattern order.# matches zero or more words, such as order.created.online.
+
+4. The listener works with different queues because the queue name is passed as a command-line argument. The same Python code can therefore listen to different queues.
+
+5. A poison message is a message that repeatedly fails processing. Dead-lettering requires a configured dead-letter exchange or queue route so RabbitMQ knows where to send it.
+
+6. A message does not create two copies in the same queue just because two bindings match it. A message published before a queue or binding exists is not stored for that queue.
+
+7. Fanout is useful when every subscriber should receive the same event without filtering.
